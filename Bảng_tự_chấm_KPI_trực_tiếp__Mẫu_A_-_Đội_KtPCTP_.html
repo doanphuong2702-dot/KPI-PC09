@@ -1,0 +1,1966 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="KPI PC09" />
+  <title>Bảng tự chấm điểm KPI - Mẫu A (Đội KtPCTP - PC09)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Phông chữ chuẩn văn bản hành chính */
+    body {
+      font-family: "Times New Roman", Times, serif;
+      background-color: #f3f4f6;
+      color: #000000;
+      margin: 0;
+      padding: 0;
+    }
+
+    .ui-font {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* Khung giấy A4 ngang chuẩn hành chính */
+    .a4-landscape-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 16px;
+    }
+
+    .a4-sheet {
+      width: 1120px;
+      min-width: 1120px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      padding: 28px 32px;
+      box-sizing: border-box;
+    }
+
+    /* Bảng Mẫu A viền đen sắc nét */
+    table.mau-a-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 13.5px;
+      line-height: 1.35;
+    }
+
+    table.mau-a-table th,
+    table.mau-a-table td {
+      border: 1px solid #000000;
+      padding: 5px 6px;
+      vertical-align: middle;
+      word-wrap: break-word;
+    }
+
+    table.mau-a-table th {
+      font-weight: bold;
+      text-align: center;
+      background-color: #ffffff;
+    }
+
+    /* Ô nhập liệu trực tiếp như Excel/Word */
+    .cell-input,
+    .cell-textarea,
+    .cell-date,
+    .cell-number {
+      width: 100%;
+      border: 1px dashed transparent;
+      background: transparent;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 13.5px;
+      color: #000000;
+      padding: 2px 3px;
+      box-sizing: border-box;
+      border-radius: 3px;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .cell-input:hover,
+    .cell-textarea:hover,
+    .cell-date:hover,
+    .cell-number:hover,
+    .cell-input:focus,
+    .cell-textarea:focus,
+    .cell-date:focus,
+    .cell-number:focus {
+      border-color: #9ca3af;
+      background-color: #f9fafb;
+      outline: none;
+    }
+
+    .cell-textarea {
+      resize: none;
+      overflow: hidden;
+      min-height: 24px;
+      line-height: 1.35;
+      display: block;
+    }
+
+    .inline-header-input {
+      border: none;
+      border-bottom: 1px dotted #000000;
+      background: transparent;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 14px;
+      color: #000000;
+      padding: 0 4px;
+      outline: none;
+    }
+
+    .inline-header-input:focus {
+      background-color: #f9fafb;
+      border-bottom: 1px solid #000000;
+    }
+
+    /* Khu vực tick chọn gọn gàng */
+    .tick-box-group {
+      margin-top: 3px;
+      font-size: 11.5px;
+      line-height: 1.25;
+      color: #111827;
+    }
+
+    .tick-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .tick-label input[type="checkbox"] {
+      width: 13px;
+      height: 13px;
+      accent-color: #111827;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .reason-select {
+      width: 100%;
+      margin-top: 3px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 11px;
+      padding: 2px 3px;
+      border: 1px solid #9ca3af;
+      border-radius: 4px;
+      background: #ffffff;
+      color: #111827;
+    }
+
+    /* Nút thao tác nhỏ trên dòng */
+    .row-action-btn {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 11px;
+      padding: 2px 6px;
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+      background: #ffffff;
+      color: #111827;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .row-action-btn:hover {
+      background: #f3f4f6;
+      border-color: #6b7280;
+    }
+
+    .row-action-btn.danger:hover {
+      background: #fef2f2;
+      border-color: #ef4444;
+      color: #b91c1c;
+    }
+
+    /* Chế độ In / Xuất PDF chuẩn A4 ngang */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 10mm 10mm 10mm 10mm;
+      }
+
+      body {
+        background: #ffffff !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .a4-landscape-wrapper {
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+
+      .a4-sheet {
+        width: 100% !important;
+        min-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+      }
+
+      .cell-input,
+      .cell-textarea,
+      .cell-date,
+      .cell-number {
+        border: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+      }
+
+      .inline-header-input {
+        border-bottom: none !important;
+      }
+
+      input[type="date"]::-webkit-calendar-picker-indicator {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- THANH CÔNG CỤ PHÍA TRÊN (TỰ ẨN KHI IN / XUẤT WORD) -->
+  <div class="no-print ui-font sticky top-0 z-30 bg-white border-b border-gray-300 shadow-sm px-3 py-2.5">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-gray-900 text-sm sm:text-base">BẢNG TỰ CHẤM KPI (MẪU A)</span>
+        <span class="px-2 py-0.5 text-xs font-semibold bg-gray-100 text-gray-800 border border-gray-300 rounded-md">v1.0</span>
+        <span id="save-status" class="text-xs text-gray-500 hidden sm:inline">Đã lưu tự động</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button type="button" onclick="addTask(1)" class="px-2.5 py-1.5 text-xs font-medium bg-white hover:bg-gray-100 text-gray-900 border border-gray-400 rounded-lg cursor-pointer">
+          + Nhiệm vụ N1
+        </button>
+        <button type="button" onclick="addTask(2)" class="px-2.5 py-1.5 text-xs font-medium bg-white hover:bg-gray-100 text-gray-900 border border-gray-400 rounded-lg cursor-pointer">
+          + Nhiệm vụ N2
+        </button>
+        <button type="button" onclick="loadSampleData()" class="px-2.5 py-1.5 text-xs font-medium bg-white hover:bg-gray-100 text-gray-900 border border-gray-300 rounded-lg cursor-pointer">
+          Ví dụ mẫu
+        </button>
+        <button type="button" onclick="confirmClearAll()" class="px-2.5 py-1.5 text-xs font-medium bg-white hover:bg-red-50 text-red-700 border border-gray-300 rounded-lg cursor-pointer">
+          Xóa trống
+        </button>
+        <button type="button" onclick="openModal('guide-modal')" class="px-2.5 py-1.5 text-xs font-medium bg-white hover:bg-gray-100 text-gray-900 border border-gray-400 rounded-lg cursor-pointer">
+          Căn cứ và cách chấm điểm
+        </button>
+        <button type="button" onclick="openModal('iphone-modal')" class="px-2.5 py-1.5 text-xs font-medium bg-white hover:bg-gray-100 text-gray-900 border border-gray-300 rounded-lg cursor-pointer">
+          Cài lên iPhone
+        </button>
+        <button type="button" onclick="window.print()" class="px-3 py-1.5 text-xs font-semibold bg-gray-900 hover:bg-gray-800 text-white rounded-lg cursor-pointer">
+          In / PDF
+        </button>
+        <button type="button" onclick="exportToWord()" class="px-3 py-1.5 text-xs font-semibold bg-white hover:bg-gray-100 text-gray-900 border-2 border-gray-900 rounded-lg cursor-pointer">
+          Xuất Word (.doc)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- KHU VỰC GIẤY MẪU A KHỔ A4 NGANG -->
+  <div class="a4-landscape-wrapper">
+    <div id="printable-sheet" class="a4-sheet">
+      <!-- PHẦN ĐẦU TRANG VĂN BẢN HÀNH CHÍNH -->
+      <table style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+        <tr>
+          <td style="width: 42%; text-align: center; vertical-align: top; font-size: 13.5px; line-height: 1.35;">
+            <div style="font-weight: normal;">CÔNG AN THÀNH PHỐ CẦN THƠ</div>
+            <div style="font-weight: bold;">PHÒNG KỸ THUẬT HÌNH SỰ</div>
+            <div style="font-weight: bold; text-decoration: underline;">ĐỘI KỸ THUẬT PHÒNG, CHỐNG TỘI PHẠM</div>
+          </td>
+          <td style="width: 58%; text-align: center; vertical-align: top; font-size: 13.5px; line-height: 1.35;">
+            <div style="font-weight: bold;">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+            <div style="font-weight: bold; text-decoration: underline;">Độc lập - Tự do - Hạnh phúc</div>
+            <div style="font-style: italic; margin-top: 4px;">
+              Cần Thơ, ngày <input type="text" id="meta-day" class="inline-header-input" style="width: 28px; text-align: center;" placeholder="..." oninput="saveMeta()" />
+              tháng <input type="text" id="meta-month-sign" class="inline-header-input" style="width: 28px; text-align: center;" placeholder="..." oninput="saveMeta()" />
+              năm <input type="text" id="meta-year-sign" class="inline-header-input" style="width: 44px; text-align: center;" placeholder="2026" oninput="saveMeta()" />
+            </div>
+          </td>
+        </tr>
+      </table>
+
+      <!-- TIÊU ĐỀ MẪU A -->
+      <div style="text-align: center; margin: 12px 0 10px 0;">
+        <div style="font-size: 16px; font-weight: bold; text-transform: uppercase;">
+          BẢNG TỰ CHẤM ĐIỂM KPI THÁNG
+          <input type="text" id="meta-eval-month" class="inline-header-input" style="width: 34px; text-align: center; font-weight: bold; font-size: 16px;" placeholder="..." oninput="saveMeta()" />
+          NĂM
+          <input type="text" id="meta-eval-year" class="inline-header-input" style="width: 52px; text-align: center; font-weight: bold; font-size: 16px;" placeholder="2026" oninput="saveMeta()" />
+        </div>
+        <div style="font-size: 13.5px; font-style: italic; margin-top: 3px;">
+          (Kỳ đánh giá: Từ ngày
+          <input type="text" id="meta-period-from" class="inline-header-input" style="width: 86px; text-align: center; font-style: italic;" placeholder="15/.../2026" oninput="saveMeta()" />
+          đến ngày
+          <input type="text" id="meta-period-to" class="inline-header-input" style="width: 86px; text-align: center; font-style: italic;" placeholder="14/.../2026" oninput="saveMeta()" />)
+        </div>
+      </div>
+
+      <!-- THÔNG TIN CÁ NHÂN CÁN BỘ -->
+      <div style="font-size: 14px; line-height: 1.6; margin-bottom: 10px;">
+        <div style="display: flex; flex-wrap: wrap; gap: 16px;">
+          <div style="flex: 1.4;">
+            Họ và tên:
+            <input type="text" id="meta-fullname" class="inline-header-input" style="width: 72%; font-weight: bold;" placeholder="Nhập họ và tên cán bộ..." oninput="saveMeta()" />
+          </div>
+          <div style="flex: 1;">
+            Cấp bậc:
+            <input type="text" id="meta-rank" class="inline-header-input" style="width: 68%;" placeholder="Nhập cấp bậc..." oninput="saveMeta()" />
+          </div>
+          <div style="flex: 1.2;">
+            Chức vụ:
+            <input type="text" id="meta-position" class="inline-header-input" style="width: 70%;" placeholder="Cán bộ / Phó Đội trưởng..." oninput="saveMeta()" />
+          </div>
+        </div>
+      </div>
+
+      <!-- BẢNG CHẤM ĐIỂM CHÍNH THEO MẪU A -->
+      <table class="mau-a-table" id="kpi-main-table">
+        <colgroup>
+          <col style="width: 44px;" />
+          <col style="width: 266px;" />
+          <col style="width: 102px;" />
+          <col style="width: 102px;" />
+          <col style="width: 78px;" />
+          <col style="width: 112px;" />
+          <col style="width: 66px;" />
+          <col style="width: 112px;" />
+          <col style="width: 66px;" />
+          <col style="width: 108px;" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th rowspan="2">TT</th>
+            <th rowspan="2">Nội dung nhiệm vụ</th>
+            <th rowspan="2">Ngày giao /<br />Hạn hoàn thành</th>
+            <th rowspan="2">Ngày hoàn thành<br />thực tế</th>
+            <th rowspan="2">Điểm chuẩn</th>
+            <th colspan="2">Tiến độ thực hiện</th>
+            <th colspan="2">Chất lượng thực hiện</th>
+            <th rowspan="2">Ghi chú<br /><span class="no-print" style="font-weight: normal; font-size: 11px;">(Thao tác)</span></th>
+          </tr>
+          <tr>
+            <th>Tự chấm (%)</th>
+            <th>Điểm Tiến độ</th>
+            <th>Tự chấm (%)</th>
+            <th>Điểm Chất lượng</th>
+          </tr>
+          <tr style="font-size: 12px; font-style: italic;">
+            <th>(1)</th>
+            <th>(2)</th>
+            <th>(3)</th>
+            <th>(4)</th>
+            <th>(5)</th>
+            <th>(6)</th>
+            <th>(7) = (5)×(6)</th>
+            <th>(8)</th>
+            <th>(9) = (5)×(8)</th>
+            <th>(10)</th>
+          </tr>
+        </thead>
+        <tbody id="kpi-table-body">
+          <!-- Dữ liệu được dựng động bằng JavaScript -->
+        </tbody>
+        <tfoot id="kpi-table-foot">
+          <!-- Tổng hợp điểm được dựng động bằng JavaScript -->
+        </tfoot>
+      </table>
+
+      <!-- PHẦN ĐIỂM THƯỞNG / TRỪ & KẾT LUẬN XẾP LOẠI -->
+      <div style="margin-top: 10px; font-size: 13.5px; line-height: 1.55;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border: 1px solid #000000; padding: 8px 12px;">
+          <div>
+            <div>
+              <strong>1. Điểm KPI trung bình cộng (Tiến độ &amp; Chất lượng):</strong>
+              <span id="summary-base-kpi" style="font-weight: bold;">0,00</span> điểm
+              <span style="font-size: 12.5px; font-style: italic;">
+                [ = (<span id="summary-kpi-progress">0,00</span> + <span id="summary-kpi-quality">0,00</span>) / 2 ]
+              </span>
+            </div>
+            <div style="margin-top: 3px;">
+              <strong>2. Điểm cộng thưởng / Điểm trừ kỷ luật (nếu có):</strong>
+              <input type="number" id="meta-bonus-score" step="0.5" min="-50" max="20" value="0" class="inline-header-input" style="width: 54px; text-align: center; font-weight: bold;" oninput="onBonusChange()" />
+              điểm
+              <span style="font-size: 12.5px;">— Lý do:</span>
+              <input type="text" id="meta-bonus-reason" class="inline-header-input" style="width: 280px;" placeholder="Ghi rõ văn bản khen thưởng hoặc vi phạm (nếu có)..." oninput="saveMeta()" />
+            </div>
+          </div>
+
+          <div style="text-align: right; border-left: 1px solid #000000; padding-left: 16px;">
+            <div style="font-size: 14.5px;">
+              <strong>TỔNG ĐIỂM KPI THÁNG:</strong>
+              <span id="summary-final-kpi" style="font-size: 17px; font-weight: bold;">0,00</span> / 100 điểm
+            </div>
+            <div style="font-size: 14px; margin-top: 2px;">
+              <strong>MỨC XẾP LOẠI TỰ ĐÁNH GIÁ:</strong>
+              <span id="summary-classification" style="font-weight: bold; text-transform: uppercase;">Không hoàn thành nhiệm vụ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHỮ KÝ XÁC NHẬN CUỐI TRANG -->
+      <table style="width: 100%; border-collapse: collapse; margin-top: 16px; text-align: center; font-size: 13.5px;">
+        <tr>
+          <td style="width: 33.3%; vertical-align: top;">
+            <div style="font-weight: bold;">LÃNH ĐẠO PHÒNG PHÊ DUYỆT</div>
+            <div style="font-style: italic; font-size: 12.5px;">(Ký, ghi rõ họ tên)</div>
+            <div style="height: 68px;"></div>
+          </td>
+          <td style="width: 33.3%; vertical-align: top;">
+            <div style="font-weight: bold;">CHỈ HUY ĐỘI NHẬN XÉT, ĐỀ XUẤT</div>
+            <div style="font-style: italic; font-size: 12.5px;">(Ký, ghi rõ họ tên)</div>
+            <div style="height: 68px;"></div>
+          </td>
+          <td style="width: 33.3%; vertical-align: top;">
+            <div style="font-weight: bold;">NGƯỜI TỰ CHẤM ĐIỂM</div>
+            <div style="font-style: italic; font-size: 12.5px;">(Ký, ghi rõ họ tên)</div>
+            <div style="height: 68px;"></div>
+            <div id="sign-fullname" style="font-weight: bold;"></div>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- CỬA SỔ 1: CĂN CỨ VÀ CÁCH CHẤM ĐIỂM (KÈM BẢNG ĐÁNH DẤU X CỦA CATP CHO PC09) -->
+  <div id="guide-modal" class="no-print ui-font fixed inset-0 z-50 hidden bg-black/50 overflow-y-auto p-3 sm:p-6">
+    <div class="bg-white border border-gray-400 rounded-xl max-w-5xl mx-auto shadow-xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-gray-300 bg-white sticky top-0">
+        <h2 class="text-base sm:text-lg font-bold text-gray-900">CĂN CỨ VÀ CÁCH CHẤM ĐIỂM KPI (PHÒNG PC09 - ĐỘI KtPCTP)</h2>
+        <button type="button" onclick="closeModal('guide-modal')" class="px-3 py-1 text-sm font-semibold border border-gray-400 rounded-lg hover:bg-gray-100 cursor-pointer">
+          Đóng ✕
+        </button>
+      </div>
+
+      <div class="p-5 space-y-6 text-sm text-gray-900 leading-relaxed">
+        <!-- Mục 1: Bảng khung danh mục CATP đánh dấu X cho Phòng PC09 -->
+        <div>
+          <h3 class="font-bold text-base mb-2">1. Khung danh mục nhiệm vụ Nhóm 1 Công an TP. Cần Thơ đánh dấu X giao cho Phòng PC09</h3>
+          <p class="text-xs text-gray-700 mb-2">
+            Toàn bộ 06 mảng nhiệm vụ chuyên môn của Phòng Kỹ thuật hình sự (PC09) đều được CATP đánh dấu <strong>X</strong> tại cột <strong>Điểm nhóm 2 (từ 50 đến dưới 70 điểm)</strong> — tức mức điểm chuẩn tối đa đơn vị được chọn là <strong>69 điểm</strong> (không được tự nâng lên 100 điểm). Nếu làm vai trò phối hợp thì tính tối đa <strong>50%</strong> điểm chuẩn chủ trì (ví dụ 69 → 34,5 điểm).
+          </p>
+          <div class="overflow-x-auto border border-black">
+            <table class="w-full border-collapse text-xs">
+              <thead>
+                <tr class="bg-gray-100">
+                  <th class="border border-black p-2 w-10 text-center">TT</th>
+                  <th class="border border-black p-2 text-left">Nhóm nhiệm vụ chuyên môn theo chức năng Phòng PC09</th>
+                  <th class="border border-black p-2 text-left">Sản phẩm / Kết quả đầu ra</th>
+                  <th class="border border-black p-2 w-24 text-center">Điểm nhóm 1<br />(&lt; 50đ)</th>
+                  <th class="border border-black p-2 w-28 text-center">Điểm nhóm 2<br />(50 đến &lt; 70đ)<br />[Tối đa 69đ]</th>
+                  <th class="border border-black p-2 w-24 text-center">Điểm nhóm 3<br />(70 – 100đ)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="border border-black p-2 text-center">1</td>
+                  <td class="border border-black p-2">Công tác tham mưu, hướng dẫn, kiểm tra về công tác kỹ thuật hình sự và kỹ thuật phòng, chống tội phạm</td>
+                  <td class="border border-black p-2">Kế hoạch, báo cáo, công văn hướng dẫn, kiểm tra nghiệp vụ</td>
+                  <td class="border border-black p-2 text-center"></td>
+                  <td class="border border-black p-2 text-center font-bold">X</td>
+                  <td class="border border-black p-2 text-center"></td>
+                </tr>
+                <tr>
+                  <td class="border border-black p-2 text-center">2</td>
+                  <td class="border border-black p-2">Công tác khám nghiệm hiện trường, khám nghiệm tử thi, thực nghiệm điều tra</td>
+                  <td class="border border-black p-2">Biên bản khám nghiệm, bản ảnh, sơ đồ hiện trường, kết quả khám nghiệm</td>
+                  <td class="border border-black p-2 text-center"></td>
+                  <td class="border border-black p-2 text-center font-bold">X</td>
+                  <td class="border border-black p-2 text-center"></td>
+                </tr>
+                <tr>
+                  <td class="border border-black p-2 text-center">3</td>
+                  <td class="border border-black p-2">Công tác giám định kỹ thuật hình sự và pháp y (bao gồm giám định kỹ thuật số điện tử, tài liệu, dấu vết...)</td>
+                  <td class="border border-black p-2">Kết luận giám định, hồ sơ giám định, trợ lý giám định kỹ thuật số điện tử</td>
+                  <td class="border border-black p-2 text-center"></td>
+                  <td class="border border-black p-2 text-center font-bold">X</td>
+                  <td class="border border-black p-2 text-center"></td>
+                </tr>
+                <tr>
+                  <td class="border border-black p-2 text-center">4</td>
+                  <td class="border border-black p-2">Công tác kỹ thuật phòng, chống tội phạm (triển khai biện pháp kỹ thuật phòng ngừa, phát hiện tội phạm)</td>
+                  <td class="border border-black p-2">Báo cáo kết quả triển khai biện pháp kỹ thuật, hồ sơ nghiệp vụ KtPCTP</td>
+                  <td class="border border-black p-2 text-center"></td>
+                  <td class="border border-black p-2 text-center font-bold">X</td>
+                  <td class="border border-black p-2 text-center"></td>
+                </tr>
+                <tr>
+                  <td class="border border-black p-2 text-center">5</td>
+                  <td class="border border-black p-2">Công tác quản lý, vận hành, khai thác hệ thống trang thiết bị kỹ thuật hình sự, phương tiện nghiệp vụ</td>
+                  <td class="border border-black p-2">Sổ theo dõi, báo cáo bảo dưỡng, kiểm định, quản lý thiết bị kỹ thuật</td>
+                  <td class="border border-black p-2 text-center"></td>
+                  <td class="border border-black p-2 text-center font-bold">X</td>
+                  <td class="border border-black p-2 text-center"></td>
+                </tr>
+                <tr>
+                  <td class="border border-black p-2 text-center">6</td>
+                  <td class="border border-black p-2">Công tác ứng dụng công nghệ thông tin, chuyển đổi số, số hóa hồ sơ, quản lý văn bản và công tác khác được giao</td>
+                  <td class="border border-black p-2">Báo cáo định kỳ/đột xuất, dữ liệu số hóa, vận hành phần mềm nghiệp vụ</td>
+                  <td class="border border-black p-2 text-center"></td>
+                  <td class="border border-black p-2 text-center font-bold">X</td>
+                  <td class="border border-black p-2 text-center"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Mục 2: Bảng khung danh mục Nhóm 2 (11 mục) -->
+        <div>
+          <h3 class="font-bold text-base mb-2">2. Khung danh mục 11 nhiệm vụ Nhóm 2 (Xây dựng Đảng, xây dựng lực lượng - Điểm nhóm 1: tối đa 49đ)</h3>
+          <div class="overflow-x-auto border border-black">
+            <table class="w-full border-collapse text-xs">
+              <thead>
+                <tr class="bg-gray-100">
+                  <th class="border border-black p-2 w-10 text-center">TT</th>
+                  <th class="border border-black p-2 text-left">Nội dung nhiệm vụ Nhóm 2</th>
+                  <th class="border border-black p-2 w-32 text-center">Điểm nhóm 1<br />(&lt; 50đ — Tối đa 49đ)</th>
+                  <th class="border border-black p-2 w-24 text-center">Điểm nhóm 2</th>
+                  <th class="border border-black p-2 w-24 text-center">Điểm nhóm 3</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="border border-black p-1.5 text-center">1</td>
+                  <td class="border border-black p-1.5">Công tác giáo dục chính trị, tư tưởng; học tập, quán triệt các chỉ thị, nghị quyết của Đảng, Ngành</td>
+                  <td class="border border-black p-1.5 text-center font-bold">X</td>
+                  <td class="border border-black p-1.5 text-center"></td>
+                  <td class="border border-black p-1.5 text-center"></td>
+                </tr>
+                <tr>
+                  <td class="border border-black p-1.5 text-center">2</td>
+                  <td class="border border-black p-1.5">Công tác xây dựng tổ chức cơ sở Đảng, phát triển đảng viên, sinh hoạt chi bộ định kỳ/chuyên đề</td>
+                  <td class="border border-black p-1.5 text-center font-bold">X</td>
+                  <td class="border border-black p-1.5 text-center"></td>
+                  <td class="border border-black p-1.5 text-center"></td>
+                </tr>
+                <tr>
+                  <td class="border border-black p-1.5 text-center">3</td>
+                  <td class="border border-black p-1.5">Công tác tổ chức cán bộ, đào tạo, bồi dưỡng, tập huấn nâng cao trình độ nghiệp vụ</td>
+                  <td class="border border-black p-1.5 text-center font-bold">X</td>
+                  <td class="border border-black p-1.5 text-center"></td>
+                  <td class="border border-black p-1.5 text-center"></td>
+                </tr>
+                <tr>
+                  <td class="border border-black p-1.5 text-center">4</td>
+                  <td class="border border-black p-1.5">Công tác kiểm tra, giám sát, thi hành kỷ luật Đảng và bảo vệ chính trị nội bộ</td>
+                  <td class="border border-black p-1.5 text-center font-bold">X</td>
+                  <td class="border border-black p-1.5 text-center"></td>
+                  <td class="border border-black p-1.5 text-center"></td>
+                </tr>
+                <tr>
+                  <td class="border border-black p-1.5 text-center">5</td>
+                  <td class="border border-black p-1.5">Công tác chấp hành điều lệnh CAND, trực ban, trực chiến, quân sự, võ thuật, thể dục thể thao</td>
+                  <td class="border border-black p-1.5 text-center font-bold">X</td>
+                  <td class="border border-black p-1.5 text-center"></td>
+                  <td class="border border-black p-1.5 text-center"></td>
+                </tr>
+                <tr>
+                  <td class="border border-black p-1.5 text-center">6</td>
+                  <td class="border border-black p-1.5">Công tác thi đua, khen thưởng; thực hiện phong trào thi đua "Vì an ninh Tổ quốc"</td>
+                  <td class="border border-black p-1.5 text-center font-bold">X</td>
+                  <td class="border border-black p-1.5 text-center"></td>
+                  <td class="border border-black p-1.5 text-center"></td>
+                </tr>
+                <tr>
+                  <td class="border border-black p-1.5 text-center">7</td>
+                  <td class="border border-black p-1.5">Công tác cải cách hành chính, kiểm soát thủ tục hành chính và thực hiện quy chế dân chủ ở cơ sở</td>
+                  <td class="border border-black p-1.5 text-center font-bold">X</td>
+                  <td class="border border-black p-1.5 text-center"></td>
+                  <td class="border border-black p-1.5 text-center"></td>
+                </tr>
+                <tr>
+                  <td class="border border-black p-1.5 text-center">8</td>
+                  <td class="border border-black p-1.5">Công tác thanh tra, giải quyết khiếu nại, tố cáo; phòng, chống tham nhũng, tiêu cực, lãng phí</td>
+                  <td class="border border-black p-1.5 text-center font-bold">X</td>
+                  <td class="border border-black p-1.5 text-center"></td>
+                  <td class="border border-black p-1.5 text-center"></td>
+                </tr>
+                <tr>
+                  <td class="border border-black p-1.5 text-center">9</td>
+                  <td class="border border-black p-1.5">Công tác tuyên truyền, phổ biến giáo dục pháp luật, thông tin đối ngoại và dân vận</td>
+                  <td class="border border-black p-1.5 text-center font-bold">X</td>
+                  <td class="border border-black p-1.5 text-center"></td>
+                  <td class="border border-black p-1.5 text-center"></td>
+                </tr>
+                <tr>
+                  <td class="border border-black p-1.5 text-center">10</td>
+                  <td class="border border-black p-1.5">Hoạt động của các tổ chức quần chúng (Đoàn Thanh niên, Hội Phụ nữ, Công đoàn)</td>
+                  <td class="border border-black p-1.5 text-center font-bold">X</td>
+                  <td class="border border-black p-1.5 text-center"></td>
+                  <td class="border border-black p-1.5 text-center"></td>
+                </tr>
+                <tr>
+                  <td class="border border-black p-1.5 text-center">11</td>
+                  <td class="border border-black p-1.5">Công tác hậu cần, tài chính, quản lý tài sản công, y tế, vệ sinh môi trường cơ quan</td>
+                  <td class="border border-black p-1.5 text-center font-bold">X</td>
+                  <td class="border border-black p-1.5 text-center"></td>
+                  <td class="border border-black p-1.5 text-center"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Mục 3: Bảng 1 Mốc tỷ lệ hoàn thành -->
+        <div>
+          <h3 class="font-bold text-base mb-2">3. Bảng 1: Mốc tỷ lệ (%) tự chấm về Tiến độ và Chất lượng</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="border border-black p-3">
+              <div class="font-bold mb-1.5 underline">A. Về Tiến độ thực hiện:</div>
+              <ul class="list-disc pl-4 space-y-1">
+                <li>Hoàn thành đúng hạn hoặc trước hạn (hoặc nhiệm vụ thường xuyên chưa đến hạn): <strong>100%</strong></li>
+                <li>Hoàn thành chậm từ 01 đến 07 ngày: <strong>90%</strong></li>
+                <li>Hoàn thành chậm từ 08 đến 15 ngày: <strong>75%</strong></li>
+                <li>Hoàn thành chậm từ 16 đến 29 ngày: <strong>50%</strong></li>
+                <li>Hoàn thành chậm từ 30 ngày trở lên hoặc chưa hoàn thành quá hạn: <strong>0%</strong></li>
+              </ul>
+            </div>
+            <div class="border border-black p-3">
+              <div class="font-bold mb-1.5 underline">B. Về Chất lượng thực hiện:</div>
+              <ul class="list-disc pl-4 space-y-1">
+                <li>Đạt yêu cầu ngay từ lần trình đầu tiên, không phải chỉnh sửa nội dung: <strong>100%</strong></li>
+                <li>Phải chỉnh sửa, bổ sung 01 lần mới đạt yêu cầu: <strong>90%</strong></li>
+                <li>Phải chỉnh sửa, bổ sung từ 02 đến 03 lần mới đạt yêu cầu: <strong>75%</strong></li>
+                <li>Phải chỉnh sửa từ 04 lần trở lên hoặc chất lượng hạn chế: <strong>50%</strong></li>
+                <li>Sản phẩm bị hủy bỏ, làm lại từ đầu hoặc sai quy trình nghiêm trọng: <strong>0%</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mục 4: Công thức 3 bước & Bảng 2 Xếp loại -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="border border-black p-3 text-xs">
+            <h3 class="font-bold text-sm mb-1.5">4. Công thức quy đổi điểm KPI 3 bước</h3>
+            <ol class="list-decimal pl-4 space-y-1.5">
+              <li>
+                <strong>Quy đổi Nhóm 1 (tối đa 70 điểm KPI):</strong><br />
+                KPI Tiến độ N1 = (Tổng điểm Tiến độ N1 ÷ Tổng điểm chuẩn N1) × 70<br />
+                KPI Chất lượng N1 = (Tổng điểm Chất lượng N1 ÷ Tổng điểm chuẩn N1) × 70
+              </li>
+              <li>
+                <strong>Quy đổi Nhóm 2 (tối đa 30 điểm KPI):</strong><br />
+                KPI Tiến độ N2 = (Tổng điểm Tiến độ N2 ÷ Tổng điểm chuẩn N2) × 30<br />
+                KPI Chất lượng N2 = (Tổng điểm Chất lượng N2 ÷ Tổng điểm chuẩn N2) × 30
+              </li>
+              <li>
+                <strong>Tổng điểm KPI tháng (thang 100):</strong><br />
+                Tổng KPI = [ (KPI Tiến độ N1 + KPI Tiến độ N2) + (KPI Chất lượng N1 + KPI Chất lượng N2) ] ÷ 2 + Điểm thưởng/trừ (nếu có).
+              </li>
+            </ol>
+          </div>
+
+          <div class="border border-black p-3 text-xs">
+            <h3 class="font-bold text-sm mb-1.5">5. Bảng 2: Mức xếp loại kết quả thực hiện nhiệm vụ</h3>
+            <table class="w-full border-collapse text-xs mt-1">
+              <thead>
+                <tr class="bg-gray-100">
+                  <th class="border border-black p-1.5 text-left">Thang điểm KPI cuối cùng</th>
+                  <th class="border border-black p-1.5 text-left">Mức xếp loại</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="border border-black p-1.5 font-bold">Từ 90 điểm trở lên</td>
+                  <td class="border border-black p-1.5 font-bold">Hoàn thành xuất sắc nhiệm vụ</td>
+                </tr>
+                <tr>
+                  <td class="border border-black p-1.5 font-bold">Từ 70 đến dưới 90 điểm</td>
+                  <td class="border border-black p-1.5 font-bold">Hoàn thành tốt nhiệm vụ</td>
+                </tr>
+                <tr>
+                  <td class="border border-black p-1.5 font-bold">Từ 50 đến dưới 70 điểm</td>
+                  <td class="border border-black p-1.5 font-bold">Hoàn thành nhiệm vụ</td>
+                </tr>
+                <tr>
+                  <td class="border border-black p-1.5 font-bold">Dưới 50 điểm</td>
+                  <td class="border border-black p-1.5 font-bold">Không hoàn thành nhiệm vụ</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CỬA SỔ 2: HƯỚNG DẪN CÀI LÊN IPHONE & CẬP NHẬT PHIÊN BẢN -->
+  <div id="iphone-modal" class="no-print ui-font fixed inset-0 z-50 hidden bg-black/50 overflow-y-auto p-3 sm:p-6">
+    <div class="bg-white border border-gray-400 rounded-xl max-w-lg mx-auto shadow-xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-gray-300 bg-white">
+        <h2 class="text-base font-bold text-gray-900">Cài đặt lên iPhone &amp; Cập nhật bản mới</h2>
+        <button type="button" onclick="closeModal('iphone-modal')" class="px-3 py-1 text-sm font-semibold border border-gray-400 rounded-lg hover:bg-gray-100 cursor-pointer">
+          Đóng ✕
+        </button>
+      </div>
+      <div class="p-5 space-y-4 text-sm text-gray-900 leading-relaxed">
+        <div class="p-3 border border-gray-300 rounded-lg bg-gray-50">
+          <div class="font-bold mb-1">Cách cài ra màn hình chính iPhone (như ứng dụng):</div>
+          <ol class="list-decimal pl-5 space-y-1 text-xs">
+            <li>Mở đường link bảng chấm điểm bằng trình duyệt <strong>Safari</strong> trên iPhone.</li>
+            <li>Bấm biểu tượng <strong>Chia sẻ</strong> (ô vuông có mũi tên hướng lên ở cạnh dưới màn hình).</li>
+            <li>Kéo xuống chọn mục <strong>Thêm vào Màn hình chính (Add to Home Screen)</strong>.</li>
+            <li>Đặt tên <strong>KPI PC09</strong> rồi bấm <strong>Thêm</strong>. Dữ liệu của mỗi cán bộ được lưu độc lập trên chính máy của người đó.</li>
+          </ol>
+        </div>
+
+        <div class="p-3 border border-gray-300 rounded-lg">
+          <div class="font-bold mb-1">Phiên bản hiện tại: <span class="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-xs">v1.0</span></div>
+          <p class="text-xs text-gray-700 mb-3">
+            Khi quản trị viên cập nhật mẫu mới, bạn bấm nút bên dưới để tải giao diện mới nhất mà <strong>vẫn giữ nguyên toàn bộ nhiệm vụ đang nhập</strong>:
+          </p>
+          <button type="button" onclick="checkAndReloadLatest()" class="w-full py-2 px-4 text-xs font-semibold bg-gray-900 hover:bg-gray-800 text-white rounded-lg cursor-pointer">
+            Kiểm tra &amp; tải bản mới nhất
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HỘP THÔNG BÁO TÙY CHỈNH (THAY THẾ HOÀN TOÀN ALERT / CONFIRM) -->
+  <div id="custom-dialog" class="no-print ui-font fixed inset-0 z-50 hidden bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-white border border-gray-400 rounded-xl max-w-sm w-full p-5 shadow-xl">
+      <h3 id="dialog-title" class="text-base font-bold text-gray-900 mb-2">Thông báo</h3>
+      <p id="dialog-message" class="text-sm text-gray-700 mb-4 leading-relaxed"></p>
+      <div class="flex justify-end gap-2">
+        <button type="button" id="dialog-cancel-btn" onclick="closeCustomDialog()" class="px-3 py-1.5 text-xs font-medium border border-gray-300 rounded-lg hover:bg-gray-100 cursor-pointer">
+          Hủy
+        </button>
+        <button type="button" id="dialog-confirm-btn" class="px-3.5 py-1.5 text-xs font-semibold bg-gray-900 text-white rounded-lg hover:bg-gray-800 cursor-pointer">
+          Đồng ý
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CẤU HÌNH HẰNG SỐ & KHÓA LƯU TRỮ LOCALSTORAGE
+    // =========================================================================
+    const APP_VERSION = "v1.0";
+    const STORAGE_KEY = "kpi_pc09_mau_a_v1_0";
+
+    const PROGRESS_DELAY_OPTIONS = [
+      { value: 90, label: "Chậm 1–7 ngày (90%)" },
+      { value: 75, label: "Chậm 8–15 ngày (75%)" },
+      { value: 50, label: "Chậm 16–29 ngày (50%)" },
+      { value: 0, label: "Chậm ≥30 ngày (0%)" },
+      { value: 100, label: "Chưa đến hạn (100%)" }
+    ];
+
+    const QUALITY_ISSUE_OPTIONS = [
+      { value: 90, label: "Sửa 01 lần (90%)" },
+      { value: 75, label: "Sửa 02–03 lần (75%)" },
+      { value: 50, label: "Sửa ≥04 lần / hạn chế (50%)" },
+      { value: 0, label: "Hủy bỏ / làm lại (0%)" }
+    ];
+
+    // Trạng thái mặc định để trống thông tin cá nhân để mọi cán bộ đều nhập được
+    function createEmptyState() {
+      return {
+        meta: {
+          day: "",
+          monthSign: "",
+          yearSign: "2026",
+          evalMonth: "",
+          evalYear: "2026",
+          periodFrom: "",
+          periodTo: "",
+          fullname: "",
+          rank: "",
+          position: "",
+          bonusScore: 0,
+          bonusReason: ""
+        },
+        tasks: [
+          {
+            id: generateId(),
+            group: 1,
+            title: "",
+            dueDate: "",
+            actualDate: "",
+            baseScore: 69,
+            isCoordinated: false,
+            onTime: true,
+            progressPercent: 100,
+            qualityOk: true,
+            qualityPercent: 100,
+            note: "",
+            subtasks: []
+          },
+          {
+            id: generateId(),
+            group: 2,
+            title: "",
+            dueDate: "",
+            actualDate: "",
+            baseScore: 49,
+            isCoordinated: false,
+            onTime: true,
+            progressPercent: 100,
+            qualityOk: true,
+            qualityPercent: 100,
+            note: "",
+            subtasks: []
+          }
+        ]
+      };
+    }
+
+    let appState = createEmptyState();
+
+    // =========================================================================
+    // TIỆN ÍCH ĐỊNH DẠNG SỐ & XỬ LÝ DỮ LIỆU
+    // =========================================================================
+    function generateId() {
+      return "id_" + Math.random().toString(36).substring(2, 10) + "_" + Date.now().toString(36);
+    }
+
+    function formatNumberVN(num, decimals = 2) {
+      if (isNaN(num) || num === null) return "0";
+      const fixed = Number(num).toFixed(decimals);
+      // Bỏ số 0 thập phân thừa nếu decimals == 1 (ví dụ 69.0 -> 69, 34.5 -> 34,5)
+      const cleaned = decimals === 1 ? fixed.replace(/\.0$/, "") : fixed;
+      return cleaned.replace(".", ",");
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function formatDateVN(isoDate) {
+      if (!isoDate) return "";
+      const parts = isoDate.split("-");
+      if (parts.length !== 3) return isoDate;
+      return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
+    function autoResizeTextarea(el) {
+      if (!el) return;
+      el.style.height = "auto";
+      el.style.height = el.scrollHeight + "px";
+    }
+
+    // Lưu trạng thái vào localStorage
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        const statusEl = document.getElementById("save-status");
+        if (statusEl) {
+          statusEl.textContent = "Đã lưu tự động";
+        }
+      } catch (err) {
+        console.error("Lỗi lưu localStorage:", err);
+      }
+    }
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.meta && Array.isArray(parsed.tasks)) {
+            appState = parsed;
+            return;
+          }
+        }
+      } catch (err) {
+        console.error("Lỗi đọc localStorage:", err);
+      }
+      appState = createEmptyState();
+    }
+
+    // =========================================================================
+    // ĐỒNG BỘ THÔNG TIN ĐẦU TRANG
+    // =========================================================================
+    function syncMetaInputsFromState() {
+      const m = appState.meta;
+      document.getElementById("meta-day").value = m.day || "";
+      document.getElementById("meta-month-sign").value = m.monthSign || "";
+      document.getElementById("meta-year-sign").value = m.yearSign || "";
+      document.getElementById("meta-eval-month").value = m.evalMonth || "";
+      document.getElementById("meta-eval-year").value = m.evalYear || "";
+      document.getElementById("meta-period-from").value = m.periodFrom || "";
+      document.getElementById("meta-period-to").value = m.periodTo || "";
+      document.getElementById("meta-fullname").value = m.fullname || "";
+      document.getElementById("meta-rank").value = m.rank || "";
+      document.getElementById("meta-position").value = m.position || "";
+      document.getElementById("meta-bonus-score").value = m.bonusScore ?? 0;
+      document.getElementById("meta-bonus-reason").value = m.bonusReason || "";
+      document.getElementById("sign-fullname").textContent = m.fullname || "";
+    }
+
+    function saveMeta() {
+      appState.meta.day = document.getElementById("meta-day").value;
+      appState.meta.monthSign = document.getElementById("meta-month-sign").value;
+      appState.meta.yearSign = document.getElementById("meta-year-sign").value;
+      appState.meta.evalMonth = document.getElementById("meta-eval-month").value;
+      appState.meta.evalYear = document.getElementById("meta-eval-year").value;
+      appState.meta.periodFrom = document.getElementById("meta-period-from").value;
+      appState.meta.periodTo = document.getElementById("meta-period-to").value;
+      appState.meta.fullname = document.getElementById("meta-fullname").value;
+      appState.meta.rank = document.getElementById("meta-rank").value;
+      appState.meta.position = document.getElementById("meta-position").value;
+      appState.meta.bonusReason = document.getElementById("meta-bonus-reason").value;
+      document.getElementById("sign-fullname").textContent = appState.meta.fullname;
+      persistState();
+    }
+
+    function onBonusChange() {
+      const val = parseFloat(document.getElementById("meta-bonus-score").value);
+      appState.meta.bonusScore = isNaN(val) ? 0 : val;
+      recalculateAndUpdateSummary();
+      persistState();
+    }
+
+    // =========================================================================
+    // LOGIC TÍNH TOÁN ĐIỂM CHUẨN, TIẾN ĐỘ, CHẤT LƯỢNG VÀ KPI TỔNG HỢP
+    // =========================================================================
+    function getEffectiveBaseScore(item) {
+      const raw = parseFloat(item.baseScore) || 0;
+      return item.isCoordinated ? raw * 0.5 : raw;
+    }
+
+    function autoEvaluateDates(item) {
+      if (item.dueDate && item.actualDate) {
+        const due = new Date(item.dueDate + "T00:00:00");
+        const actual = new Date(item.actualDate + "T00:00:00");
+        const diffDays = Math.floor((actual - due) / (1000 * 60 * 60 * 24));
+        if (diffDays <= 0) {
+          item.onTime = true;
+          item.progressPercent = 100;
+        } else if (diffDays <= 7) {
+          item.onTime = false;
+          item.progressPercent = 90;
+        } else if (diffDays <= 15) {
+          item.onTime = false;
+          item.progressPercent = 75;
+        } else if (diffDays <= 29) {
+          item.onTime = false;
+          item.progressPercent = 50;
+        } else {
+          item.onTime = false;
+          item.progressPercent = 0;
+        }
+      }
+    }
+
+    function computeAllTotals() {
+      let n1BaseTotal = 0;
+      let n1ProgressTotal = 0;
+      let n1QualityTotal = 0;
+
+      let n2BaseTotal = 0;
+      let n2ProgressTotal = 0;
+      let n2QualityTotal = 0;
+
+      appState.tasks.forEach((task) => {
+        const hasSubtasks = Array.isArray(task.subtasks) && task.subtasks.length > 0;
+        if (hasSubtasks) {
+          // Dòng cha chỉ làm tiêu đề nhóm việc, tính điểm theo các vụ con bên dưới
+          task.subtasks.forEach((sub) => {
+            const effBase = getEffectiveBaseScore(sub);
+            const progScore = effBase * ((parseFloat(sub.progressPercent) || 0) / 100);
+            const qualScore = effBase * ((parseFloat(sub.qualityPercent) || 0) / 100);
+
+            if (task.group === 1) {
+              n1BaseTotal += effBase;
+              n1ProgressTotal += progScore;
+              n1QualityTotal += qualScore;
+            } else {
+              n2BaseTotal += effBase;
+              n2ProgressTotal += progScore;
+              n2QualityTotal += qualScore;
+            }
+          });
+        } else {
+          const effBase = getEffectiveBaseScore(task);
+          const progScore = effBase * ((parseFloat(task.progressPercent) || 0) / 100);
+          const qualScore = effBase * ((parseFloat(task.qualityPercent) || 0) / 100);
+
+          if (task.group === 1) {
+            n1BaseTotal += effBase;
+            n1ProgressTotal += progScore;
+            n1QualityTotal += qualScore;
+          } else {
+            n2BaseTotal += effBase;
+            n2ProgressTotal += progScore;
+            n2QualityTotal += qualScore;
+          }
+        }
+      });
+
+      // Quy đổi về thang 70 (Nhóm 1) và thang 30 (Nhóm 2)
+      const kpiN1Progress = n1BaseTotal > 0 ? (n1ProgressTotal / n1BaseTotal) * 70 : 0;
+      const kpiN1Quality = n1BaseTotal > 0 ? (n1QualityTotal / n1BaseTotal) * 70 : 0;
+
+      const kpiN2Progress = n2BaseTotal > 0 ? (n2ProgressTotal / n2BaseTotal) * 30 : 0;
+      const kpiN2Quality = n2BaseTotal > 0 ? (n2QualityTotal / n2BaseTotal) * 30 : 0;
+
+      const totalKpiProgress = kpiN1Progress + kpiN2Progress;
+      const totalKpiQuality = kpiN1Quality + kpiN2Quality;
+      const baseKpiAverage = (totalKpiProgress + totalKpiQuality) / 2;
+
+      const bonus = parseFloat(appState.meta.bonusScore) || 0;
+      const rawFinal = baseKpiAverage + bonus;
+      const finalKpi = Math.max(0, Math.min(100, rawFinal));
+
+      let classification = "Không hoàn thành nhiệm vụ";
+      if (finalKpi >= 90) {
+        classification = "Hoàn thành xuất sắc nhiệm vụ";
+      } else if (finalKpi >= 70) {
+        classification = "Hoàn thành tốt nhiệm vụ";
+      } else if (finalKpi >= 50) {
+        classification = "Hoàn thành nhiệm vụ";
+      }
+
+      return {
+        n1BaseTotal,
+        n1ProgressTotal,
+        n1QualityTotal,
+        n2BaseTotal,
+        n2ProgressTotal,
+        n2QualityTotal,
+        kpiN1Progress,
+        kpiN1Quality,
+        kpiN2Progress,
+        kpiN2Quality,
+        totalKpiProgress,
+        totalKpiQuality,
+        baseKpiAverage,
+        finalKpi,
+        classification
+      };
+    }
+
+    // =========================================================================
+    // DỰNG BẢNG MẪU A TRỰC TIẾP
+    // =========================================================================
+    function renderTable() {
+      const tbody = document.getElementById("kpi-table-body");
+      tbody.innerHTML = "";
+
+      const group1Tasks = appState.tasks.filter((t) => t.group === 1);
+      const group2Tasks = appState.tasks.filter((t) => t.group === 2);
+
+      // PHẦN I: NHIỆM VỤ CHÍNH TRỊ (Tối đa 70 điểm KPI)
+      const headerRow1 = document.createElement("tr");
+      headerRow1.innerHTML = `
+        <td style="text-align: center; font-weight: bold;">I</td>
+        <td colspan="8" style="font-weight: bold;">NHIỆM VỤ CHÍNH TRỊ (Tối đa 70 điểm KPI)</td>
+        <td style="text-align: center;">
+          <button type="button" onclick="addTask(1)" class="no-print row-action-btn">+ Nhiệm vụ</button>
+        </td>
+      `;
+      tbody.appendChild(headerRow1);
+
+      if (group1Tasks.length === 0) {
+        const emptyRow1 = document.createElement("tr");
+        emptyRow1.innerHTML = `
+          <td colspan="10" style="text-align: center; font-style: italic; color: #4b5563; padding: 8px;">
+            Chưa có nhiệm vụ Nhóm 1. Bấm "+ Nhiệm vụ" để thêm mới.
+          </td>
+        `;
+        tbody.appendChild(emptyRow1);
+      } else {
+        group1Tasks.forEach((task, idx) => {
+          appendTaskAndSubtasksRows(tbody, task, idx + 1);
+        });
+      }
+
+      // PHẦN II: XÂY DỰNG ĐẢNG, XÂY DỰNG LỰC LƯỢNG (Tối đa 30 điểm KPI)
+      const headerRow2 = document.createElement("tr");
+      headerRow2.innerHTML = `
+        <td style="text-align: center; font-weight: bold;">II</td>
+        <td colspan="8" style="font-weight: bold;">XÂY DỰNG ĐẢNG, XÂY DỰNG LỰC LƯỢNG (Tối đa 30 điểm KPI)</td>
+        <td style="text-align: center;">
+          <button type="button" onclick="addTask(2)" class="no-print row-action-btn">+ Nhiệm vụ</button>
+        </td>
+      `;
+      tbody.appendChild(headerRow2);
+
+      if (group2Tasks.length === 0) {
+        const emptyRow2 = document.createElement("tr");
+        emptyRow2.innerHTML = `
+          <td colspan="10" style="text-align: center; font-style: italic; color: #4b5563; padding: 8px;">
+            Chưa có nhiệm vụ Nhóm 2. Bấm "+ Nhiệm vụ" để thêm mới.
+          </td>
+        `;
+        tbody.appendChild(emptyRow2);
+      } else {
+        group2Tasks.forEach((task, idx) => {
+          appendTaskAndSubtasksRows(tbody, task, idx + 1);
+        });
+      }
+
+      // Tự động điều chỉnh chiều cao các ô textarea
+      document.querySelectorAll(".cell-textarea").forEach(autoResizeTextarea);
+
+      // Cập nhật phần chân bảng tổng hợp
+      recalculateAndUpdateSummary();
+    }
+
+    function appendTaskAndSubtasksRows(tbody, task, sttNumber) {
+      const hasSubtasks = Array.isArray(task.subtasks) && task.subtasks.length > 0;
+      const tr = document.createElement("tr");
+
+      if (hasSubtasks) {
+        // Dòng tiêu đề cha (không cộng trùng điểm với các vụ con bên dưới)
+        tr.innerHTML = `
+          <td style="text-align: center; font-weight: bold;">${sttNumber}</td>
+          <td colspan="8">
+            <textarea class="cell-textarea" rows="1" style="font-weight: bold;" placeholder="Nhập tên nhóm nhiệm vụ chính..." oninput="updateTaskField('${task.id}', null, 'title', this.value, this)">${escapeHtml(task.title)}</textarea>
+          </td>
+          <td style="text-align: center;">
+            <div class="no-print" style="display: flex; justify-content: center; gap: 4px; flex-wrap: wrap;">
+              <button type="button" onclick="addSubtask('${task.id}')" class="row-action-btn" title="Thêm vụ việc con">+ Vụ</button>
+              <button type="button" onclick="deleteTask('${task.id}')" class="row-action-btn danger" title="Xóa nhiệm vụ">Xóa</button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+
+        // Các dòng vụ việc con (1.1, 1.2, 1.3...)
+        task.subtasks.forEach((sub, sIdx) => {
+          const subRow = buildScorableRow(task.id, sub, `${sttNumber}.${sIdx + 1}`, true);
+          tbody.appendChild(subRow);
+        });
+      } else {
+        // Dòng nhiệm vụ đơn thông thường (vẫn có nút "+ Vụ" để tách vụ con bất cứ lúc nào)
+        const singleRow = buildScorableRow(task.id, task, `${sttNumber}`, false);
+        tbody.appendChild(singleRow);
+      }
+    }
+
+    function buildScorableRow(taskId, item, displayIndex, isSubtask) {
+      const tr = document.createElement("tr");
+      const effBase = getEffectiveBaseScore(item);
+      const progScore = effBase * ((parseFloat(item.progressPercent) || 0) / 100);
+      const qualScore = effBase * ((parseFloat(item.qualityPercent) || 0) / 100);
+
+      const subIdArg = isSubtask ? `'${item.id}'` : "null";
+
+      // Dropdown chọn lý do chậm tiến độ (chỉ hiện khi bỏ tick Đúng hạn)
+      let progressSelectHtml = "";
+      if (!item.onTime) {
+        const opts = PROGRESS_DELAY_OPTIONS.map(
+          (o) => `<option value="${o.value}" ${Number(item.progressPercent) === o.value ? "selected" : ""}>${o.label}</option>`
+        ).join("");
+        progressSelectHtml = `
+          <select class="no-print reason-select" onchange="updatePercentSelect('${taskId}', ${subIdArg}, 'progressPercent', this.value)">
+            ${opts}
+          </select>
+        `;
+      }
+
+      // Dropdown chọn mức chất lượng (chỉ hiện khi bỏ tick Đạt chuẩn)
+      let qualitySelectHtml = "";
+      if (!item.qualityOk) {
+        const opts = QUALITY_ISSUE_OPTIONS.map(
+          (o) => `<option value="${o.value}" ${Number(item.qualityPercent) === o.value ? "selected" : ""}>${o.label}</option>`
+        ).join("");
+        qualitySelectHtml = `
+          <select class="no-print reason-select" onchange="updatePercentSelect('${taskId}', ${subIdArg}, 'qualityPercent', this.value)">
+            ${opts}
+          </select>
+        `;
+      }
+
+      const actionButtonsHtml = isSubtask
+        ? `<button type="button" onclick="deleteSubtask('${taskId}', '${item.id}')" class="row-action-btn danger" title="Xóa vụ việc này">Xóa vụ</button>`
+        : `
+          <button type="button" onclick="addSubtask('${taskId}')" class="row-action-btn" title="Tách liệt kê từng vụ việc con">+ Vụ</button>
+          <button type="button" onclick="deleteTask('${taskId}')" class="row-action-btn danger" title="Xóa nhiệm vụ">Xóa</button>
+        `;
+
+      tr.innerHTML = `
+        <td style="text-align: center; ${isSubtask ? "font-style: italic;" : ""}">${displayIndex}</td>
+        <td style="${isSubtask ? "padding-left: 16px;" : ""}">
+          <textarea class="cell-textarea" rows="1" placeholder="${isSubtask ? "Nhập tên vụ việc / số QĐ, hồ sơ cụ thể..." : "Nhập nội dung nhiệm vụ được giao..."}" oninput="updateTaskField('${taskId}', ${subIdArg}, 'title', this.value, this)">${escapeHtml(item.title)}</textarea>
+        </td>
+        <td style="text-align: center;">
+          <input type="date" class="cell-date" style="font-size: 12px; text-align: center;" value="${item.dueDate || ""}" onchange="updateDateField('${taskId}', ${subIdArg}, 'dueDate', this.value)" />
+        </td>
+        <td style="text-align: center;">
+          <input type="date" class="cell-date" style="font-size: 12px; text-align: center;" value="${item.actualDate || ""}" onchange="updateDateField('${taskId}', ${subIdArg}, 'actualDate', this.value)" />
+        </td>
+        <td style="text-align: center;">
+          <div style="font-weight: bold;">
+            ${
+              item.isCoordinated
+                ? `<span id="eff-base-${item.id}">${formatNumberVN(effBase, 1)}</span>
+                   <input type="number" class="no-print cell-number" style="width: 44px; text-align: center; font-size: 11px; color: #4b5563;" value="${item.baseScore}" min="1" max="100" title="Điểm chuẩn gốc trước khi chia đôi" oninput="updateBaseScore('${taskId}', ${subIdArg}, this.value)" />`
+                : `<input type="number" class="cell-number" style="text-align: center; font-weight: bold;" value="${item.baseScore}" min="1" max="100" oninput="updateBaseScore('${taskId}', ${subIdArg}, this.value)" />`
+            }
+          </div>
+          <div class="no-print tick-box-group">
+            <label class="tick-label" title="Tick nếu tham gia phối hợp (tính 50% điểm chuẩn)">
+              <input type="checkbox" ${item.isCoordinated ? "checked" : ""} onchange="toggleCoordinated('${taskId}', ${subIdArg}, this.checked)" />
+              <span>Phối hợp</span>
+            </label>
+          </div>
+        </td>
+        <td style="text-align: center;">
+          <div id="prog-pct-${item.id}" style="font-weight: bold;">${item.progressPercent}%</div>
+          <div class="no-print tick-box-group">
+            <label class="tick-label">
+              <input type="checkbox" ${item.onTime ? "checked" : ""} onchange="toggleOnTime('${taskId}', ${subIdArg}, this.checked)" />
+              <span>Đúng hạn</span>
+            </label>
+            ${progressSelectHtml}
+          </div>
+        </td>
+        <td style="text-align: right; font-weight: bold;" id="prog-score-${item.id}">
+          ${formatNumberVN(progScore, 2)}
+        </td>
+        <td style="text-align: center;">
+          <div id="qual-pct-${item.id}" style="font-weight: bold;">${item.qualityPercent}%</div>
+          <div class="no-print tick-box-group">
+            <label class="tick-label">
+              <input type="checkbox" ${item.qualityOk ? "checked" : ""} onchange="toggleQualityOk('${taskId}', ${subIdArg}, this.checked)" />
+              <span>Đạt chuẩn</span>
+            </label>
+            ${qualitySelectHtml}
+          </div>
+        </td>
+        <td style="text-align: right; font-weight: bold;" id="qual-score-${item.id}">
+          ${formatNumberVN(qualScore, 2)}
+        </td>
+        <td>
+          <textarea class="cell-textarea" rows="1" style="font-size: 12.5px;" placeholder="Ghi chú..." oninput="updateTaskField('${taskId}', ${subIdArg}, 'note', this.value, this)">${escapeHtml(item.note)}</textarea>
+          <div class="no-print" style="margin-top: 3px; display: flex; justify-content: flex-end; gap: 4px;">
+            ${actionButtonsHtml}
+          </div>
+        </td>
+      `;
+
+      return tr;
+    }
+
+    function recalculateAndUpdateSummary() {
+      const totals = computeAllTotals();
+      const tfoot = document.getElementById("kpi-table-foot");
+
+      tfoot.innerHTML = `
+        <tr style="font-weight: bold;">
+          <td colspan="4" style="text-align: right;">Tổng điểm tự chấm Nhóm 1 (Nhiệm vụ chính trị):</td>
+          <td style="text-align: center;">${formatNumberVN(totals.n1BaseTotal, 1)}</td>
+          <td style="text-align: center;">—</td>
+          <td style="text-align: right;">${formatNumberVN(totals.n1ProgressTotal, 2)}</td>
+          <td style="text-align: center;">—</td>
+          <td style="text-align: right;">${formatNumberVN(totals.n1QualityTotal, 2)}</td>
+          <td></td>
+        </tr>
+        <tr style="font-weight: bold;">
+          <td colspan="4" style="text-align: right;">Điểm KPI quy đổi Nhóm 1 (Tối đa 70 điểm):</td>
+          <td style="text-align: center;">70,00</td>
+          <td style="text-align: center;">—</td>
+          <td style="text-align: right;">${formatNumberVN(totals.kpiN1Progress, 2)}</td>
+          <td style="text-align: center;">—</td>
+          <td style="text-align: right;">${formatNumberVN(totals.kpiN1Quality, 2)}</td>
+          <td></td>
+        </tr>
+        <tr style="font-weight: bold;">
+          <td colspan="4" style="text-align: right;">Tổng điểm tự chấm Nhóm 2 (Xây dựng Đảng, lực lượng):</td>
+          <td style="text-align: center;">${formatNumberVN(totals.n2BaseTotal, 1)}</td>
+          <td style="text-align: center;">—</td>
+          <td style="text-align: right;">${formatNumberVN(totals.n2ProgressTotal, 2)}</td>
+          <td style="text-align: center;">—</td>
+          <td style="text-align: right;">${formatNumberVN(totals.n2QualityTotal, 2)}</td>
+          <td></td>
+        </tr>
+        <tr style="font-weight: bold;">
+          <td colspan="4" style="text-align: right;">Điểm KPI quy đổi Nhóm 2 (Tối đa 30 điểm):</td>
+          <td style="text-align: center;">30,00</td>
+          <td style="text-align: center;">—</td>
+          <td style="text-align: right;">${formatNumberVN(totals.kpiN2Progress, 2)}</td>
+          <td style="text-align: center;">—</td>
+          <td style="text-align: right;">${formatNumberVN(totals.kpiN2Quality, 2)}</td>
+          <td></td>
+        </tr>
+        <tr style="font-weight: bold; font-size: 14px;">
+          <td colspan="4" style="text-align: right;">TỔNG CỘNG ĐIỂM KPI (NHÓM 1 + NHÓM 2):</td>
+          <td style="text-align: center;">100,00</td>
+          <td style="text-align: center;">—</td>
+          <td style="text-align: right;">${formatNumberVN(totals.totalKpiProgress, 2)}</td>
+          <td style="text-align: center;">—</td>
+          <td style="text-align: right;">${formatNumberVN(totals.totalKpiQuality, 2)}</td>
+          <td></td>
+        </tr>
+      `;
+
+      document.getElementById("summary-kpi-progress").textContent = formatNumberVN(totals.totalKpiProgress, 2);
+      document.getElementById("summary-kpi-quality").textContent = formatNumberVN(totals.totalKpiQuality, 2);
+      document.getElementById("summary-base-kpi").textContent = formatNumberVN(totals.baseKpiAverage, 2);
+      document.getElementById("summary-final-kpi").textContent = formatNumberVN(totals.finalKpi, 2);
+      document.getElementById("summary-classification").textContent = totals.classification;
+    }
+
+    // =========================================================================
+    // CÁC HÀM THAO TÁC DÒNG NHIỆM VỤ & VỤ VIỆC CON
+    // =========================================================================
+    function findTargetItem(taskId, subtaskId) {
+      const task = appState.tasks.find((t) => t.id === taskId);
+      if (!task) return null;
+      if (subtaskId) {
+        return task.subtasks.find((s) => s.id === subtaskId) || null;
+      }
+      return task;
+    }
+
+    function addTask(group) {
+      appState.tasks.push({
+        id: generateId(),
+        group: group,
+        title: "",
+        dueDate: "",
+        actualDate: "",
+        baseScore: group === 1 ? 69 : 49,
+        isCoordinated: false,
+        onTime: true,
+        progressPercent: 100,
+        qualityOk: true,
+        qualityPercent: 100,
+        note: "",
+        subtasks: []
+      });
+      persistState();
+      renderTable();
+    }
+
+    function addSubtask(taskId) {
+      const task = appState.tasks.find((t) => t.id === taskId);
+      if (!task) return;
+      if (!Array.isArray(task.subtasks)) {
+        task.subtasks = [];
+      }
+      task.subtasks.push({
+        id: generateId(),
+        title: "",
+        dueDate: task.dueDate || "",
+        actualDate: task.actualDate || "",
+        baseScore: task.baseScore || (task.group === 1 ? 69 : 49),
+        isCoordinated: task.isCoordinated || false,
+        onTime: true,
+        progressPercent: 100,
+        qualityOk: true,
+        qualityPercent: 100,
+        note: ""
+      });
+      persistState();
+      renderTable();
+    }
+
+    function deleteTask(taskId) {
+      appState.tasks = appState.tasks.filter((t) => t.id !== taskId);
+      persistState();
+      renderTable();
+    }
+
+    function deleteSubtask(taskId, subtaskId) {
+      const task = appState.tasks.find((t) => t.id === taskId);
+      if (!task) return;
+      task.subtasks = task.subtasks.filter((s) => s.id !== subtaskId);
+      persistState();
+      renderTable();
+    }
+
+    function updateTaskField(taskId, subtaskId, field, value, el) {
+      const item = findTargetItem(taskId, subtaskId);
+      if (!item) return;
+      item[field] = value;
+      if (el && el.tagName === "TEXTAREA") {
+        autoResizeTextarea(el);
+      }
+      persistState();
+    }
+
+    function updateDateField(taskId, subtaskId, field, value) {
+      const item = findTargetItem(taskId, subtaskId);
+      if (!item) return;
+      item[field] = value;
+      autoEvaluateDates(item);
+      persistState();
+      renderTable();
+    }
+
+    function updateBaseScore(taskId, subtaskId, value) {
+      const item = findTargetItem(taskId, subtaskId);
+      if (!item) return;
+      const num = parseFloat(value);
+      item.baseScore = isNaN(num) ? 0 : num;
+
+      const effBase = getEffectiveBaseScore(item);
+      if (item.isCoordinated) {
+        const effSpan = document.getElementById(`eff-base-${item.id}`);
+        if (effSpan) effSpan.textContent = formatNumberVN(effBase, 1);
+      }
+      const progCell = document.getElementById(`prog-score-${item.id}`);
+      const qualCell = document.getElementById(`qual-score-${item.id}`);
+      if (progCell) progCell.textContent = formatNumberVN(effBase * (item.progressPercent / 100), 2);
+      if (qualCell) qualCell.textContent = formatNumberVN(effBase * (item.qualityPercent / 100), 2);
+
+      recalculateAndUpdateSummary();
+      persistState();
+    }
+
+    function toggleCoordinated(taskId, subtaskId, checked) {
+      const item = findTargetItem(taskId, subtaskId);
+      if (!item) return;
+      item.isCoordinated = checked;
+      persistState();
+      renderTable();
+    }
+
+    function toggleOnTime(taskId, subtaskId, checked) {
+      const item = findTargetItem(taskId, subtaskId);
+      if (!item) return;
+      item.onTime = checked;
+      item.progressPercent = checked ? 100 : 90;
+      persistState();
+      renderTable();
+    }
+
+    function updatePercentSelect(taskId, subtaskId, field, value) {
+      const item = findTargetItem(taskId, subtaskId);
+      if (!item) return;
+      item[field] = parseFloat(value) || 0;
+      persistState();
+      renderTable();
+    }
+
+    function toggleQualityOk(taskId, subtaskId, checked) {
+      const item = findTargetItem(taskId, subtaskId);
+      if (!item) return;
+      item.qualityOk = checked;
+      item.qualityPercent = checked ? 100 : 90;
+      persistState();
+      renderTable();
+    }
+
+    // =========================================================================
+    // VÍ DỤ MẪU ĐỘI KTPCTP & XÓA TRỐNG DỮ LIỆU
+    // =========================================================================
+    function loadSampleData() {
+      appState = {
+        meta: {
+          day: "14",
+          monthSign: "12",
+          yearSign: "2026",
+          evalMonth: "12",
+          evalYear: "2026",
+          periodFrom: "15/11/2026",
+          periodTo: "14/12/2026",
+          fullname: "",
+          rank: "",
+          position: "Cán bộ Đội KtPCTP",
+          bonusScore: 0,
+          bonusReason: ""
+        },
+        tasks: [
+          {
+            id: generateId(),
+            group: 1,
+            title: "Công tác kỹ thuật phòng, chống tội phạm (Trợ lý / giám định kỹ thuật số điện tử)",
+            dueDate: "",
+            actualDate: "",
+            baseScore: 69,
+            isCoordinated: false,
+            onTime: true,
+            progressPercent: 100,
+            qualityOk: true,
+            qualityPercent: 100,
+            note: "",
+            subtasks: [
+              {
+                id: generateId(),
+                title: "Vụ việc 01: Trích xuất, phục hồi dữ liệu điện thoại theo QĐ trưng cầu số 112/QĐ-CSĐT",
+                dueDate: "2026-11-25",
+                actualDate: "2026-11-24",
+                baseScore: 69,
+                isCoordinated: false,
+                onTime: true,
+                progressPercent: 100,
+                qualityOk: true,
+                qualityPercent: 100,
+                note: "Hoàn thành trước hạn"
+              },
+              {
+                id: generateId(),
+                title: "Vụ việc 02: Kiểm tra, phân tích dữ liệu camera, thiết bị lưu trữ theo QĐ số 118/QĐ-CSĐT",
+                dueDate: "2026-12-05",
+                actualDate: "2026-12-05",
+                baseScore: 69,
+                isCoordinated: false,
+                onTime: true,
+                progressPercent: 100,
+                qualityOk: true,
+                qualityPercent: 100,
+                note: "Đạt yêu cầu"
+              },
+              {
+                id: generateId(),
+                title: "Vụ việc 03: Trợ lý thu thập, sao lưu chứng cứ điện tử theo Công văn số 45/CV-PC02",
+                dueDate: "2026-12-10",
+                actualDate: "2026-12-12",
+                baseScore: 69,
+                isCoordinated: false,
+                onTime: false,
+                progressPercent: 90,
+                qualityOk: true,
+                qualityPercent: 100,
+                note: "Chậm 02 ngày do chờ thiết bị mở khóa"
+              }
+            ]
+          },
+          {
+            id: generateId(),
+            group: 1,
+            title: "Công tác ứng dụng công nghệ thông tin, bảo đảm an toàn thông tin tại Đội",
+            dueDate: "2026-12-12",
+            actualDate: "2026-12-12",
+            baseScore: 69,
+            isCoordinated: false,
+            onTime: true,
+            progressPercent: 100,
+            qualityOk: true,
+            qualityPercent: 100,
+            note: "",
+            subtasks: []
+          },
+          {
+            id: generateId(),
+            group: 1,
+            title: "Phối hợp quản lý, vận hành phần mềm Quản lý văn bản và điều hành (QLVB)",
+            dueDate: "2026-12-14",
+            actualDate: "2026-12-14",
+            baseScore: 69,
+            isCoordinated: true,
+            onTime: true,
+            progressPercent: 100,
+            qualityOk: true,
+            qualityPercent: 100,
+            note: "Phối hợp thực hiện tại Đội",
+            subtasks: []
+          },
+          {
+            id: generateId(),
+            group: 1,
+            title: "Phối hợp thực hiện công tác số hóa hồ sơ, tài liệu nghiệp vụ theo kế hoạch",
+            dueDate: "2026-12-14",
+            actualDate: "2026-12-14",
+            baseScore: 69,
+            isCoordinated: true,
+            onTime: true,
+            progressPercent: 100,
+            qualityOk: true,
+            qualityPercent: 100,
+            note: "",
+            subtasks: []
+          },
+          {
+            id: generateId(),
+            group: 2,
+            title: "Tham gia học tập, quán triệt các chỉ thị, nghị quyết của Đảng, Ngành và sinh hoạt Chi bộ định kỳ",
+            dueDate: "2026-12-14",
+            actualDate: "2026-12-14",
+            baseScore: 49,
+            isCoordinated: false,
+            onTime: true,
+            progressPercent: 100,
+            qualityOk: true,
+            qualityPercent: 100,
+            note: "",
+            subtasks: []
+          },
+          {
+            id: generateId(),
+            group: 2,
+            title: "Chấp hành nghiêm điều lệnh CAND, trực ban, trực chiến, rèn luyện quân sự, võ thuật, TDTT",
+            dueDate: "2026-12-14",
+            actualDate: "2026-12-14",
+            baseScore: 49,
+            isCoordinated: false,
+            onTime: true,
+            progressPercent: 100,
+            qualityOk: true,
+            qualityPercent: 100,
+            note: "",
+            subtasks: []
+          }
+        ]
+      };
+      persistState();
+      syncMetaInputsFromState();
+      renderTable();
+    }
+
+    function confirmClearAll() {
+      showCustomDialog(
+        "Xóa trống bảng chấm điểm",
+        "Bạn có chắc chắn muốn xóa toàn bộ thông tin và nhiệm vụ hiện tại để làm mới từ đầu không?",
+        true,
+        () => {
+          appState = createEmptyState();
+          persistState();
+          syncMetaInputsFromState();
+          renderTable();
+        }
+      );
+    }
+
+    // =========================================================================
+    // XUẤT FILE WORD (.DOC) CHUẨN KHỔ A4 NGANG (HỖ TRỢ CẢ MÁY TÍNH & IOS SHARE)
+    // =========================================================================
+    function buildCleanWordHtml() {
+      const m = appState.meta;
+      const totals = computeAllTotals();
+      const group1Tasks = appState.tasks.filter((t) => t.group === 1);
+      const group2Tasks = appState.tasks.filter((t) => t.group === 2);
+
+      function renderGroupRowsForWord(tasks) {
+        let rowsHtml = "";
+        tasks.forEach((task, idx) => {
+          const stt = idx + 1;
+          const hasSub = Array.isArray(task.subtasks) && task.subtasks.length > 0;
+          if (hasSub) {
+            rowsHtml += `
+              <tr>
+                <td style="text-align: center; font-weight: bold;">${stt}</td>
+                <td colspan="8" style="font-weight: bold;">${escapeHtml(task.title)}</td>
+                <td></td>
+              </tr>
+            `;
+            task.subtasks.forEach((sub, sIdx) => {
+              const effBase = getEffectiveBaseScore(sub);
+              const progScore = effBase * (sub.progressPercent / 100);
+              const qualScore = effBase * (sub.qualityPercent / 100);
+              rowsHtml += `
+                <tr>
+                  <td style="text-align: center; font-style: italic;">${stt}.${sIdx + 1}</td>
+                  <td style="padding-left: 16px;">${escapeHtml(sub.title)}</td>
+                  <td style="text-align: center;">${formatDateVN(sub.dueDate)}</td>
+                  <td style="text-align: center;">${formatDateVN(sub.actualDate)}</td>
+                  <td style="text-align: center; font-weight: bold;">${formatNumberVN(effBase, 1)}</td>
+                  <td style="text-align: center;">${sub.progressPercent}%</td>
+                  <td style="text-align: right; font-weight: bold;">${formatNumberVN(progScore, 2)}</td>
+                  <td style="text-align: center;">${sub.qualityPercent}%</td>
+                  <td style="text-align: right; font-weight: bold;">${formatNumberVN(qualScore, 2)}</td>
+                  <td>${escapeHtml(sub.note)}</td>
+                </tr>
+              `;
+            });
+          } else {
+            const effBase = getEffectiveBaseScore(task);
+            const progScore = effBase * (task.progressPercent / 100);
+            const qualScore = effBase * (task.qualityPercent / 100);
+            rowsHtml += `
+              <tr>
+                <td style="text-align: center;">${stt}</td>
+                <td>${escapeHtml(task.title)}</td>
+                <td style="text-align: center;">${formatDateVN(task.dueDate)}</td>
+                <td style="text-align: center;">${formatDateVN(task.actualDate)}</td>
+                <td style="text-align: center; font-weight: bold;">${formatNumberVN(effBase, 1)}</td>
+                <td style="text-align: center;">${task.progressPercent}%</td>
+                <td style="text-align: right; font-weight: bold;">${formatNumberVN(progScore, 2)}</td>
+                <td style="text-align: center;">${task.qualityPercent}%</td>
+                <td style="text-align: right; font-weight: bold;">${formatNumberVN(qualScore, 2)}</td>
+                <td>${escapeHtml(task.note)}</td>
+              </tr>
+            `;
+          }
+        });
+        return rowsHtml;
+      }
+
+      const bonusVal = parseFloat(m.bonusScore) || 0;
+      const bonusText = bonusVal !== 0 ? `${bonusVal > 0 ? "+" : ""}${formatNumberVN(bonusVal, 1)} điểm (${escapeHtml(m.bonusReason)})` : "0 điểm";
+
+      return `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head>
+          <meta charset="utf-8" />
+          <title>Bảng tự chấm điểm KPI - Mẫu A</title>
+          <style>
+            @page WordSection1 {
+              size: 29.7cm 21.0cm;
+              mso-page-orientation: landscape;
+              margin: 1.2cm 1.2cm 1.2cm 1.2cm;
+            }
+            div.WordSection1 { page: WordSection1; }
+            body { font-family: "Times New Roman", serif; font-size: 13pt; color: #000000; }
+            table.main { width: 100%; border-collapse: collapse; font-size: 11.5pt; }
+            table.main th, table.main td { border: 1px solid #000000; padding: 4px 5px; vertical-align: middle; }
+            table.main th { font-weight: bold; text-align: center; }
+          </style>
+        </head>
+        <body>
+          <div class="WordSection1">
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 8px; font-size: 12pt;">
+              <tr>
+                <td style="width: 44%; text-align: center; vertical-align: top;">
+                  <div>CÔNG AN THÀNH PHỐ CẦN THƠ</div>
+                  <div style="font-weight: bold;">PHÒNG KỸ THUẬT HÌNH SỰ</div>
+                  <div style="font-weight: bold; text-decoration: underline;">ĐỘI KỸ THUẬT PHÒNG, CHỐNG TỘI PHẠM</div>
+                </td>
+                <td style="width: 56%; text-align: center; vertical-align: top;">
+                  <div style="font-weight: bold;">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+                  <div style="font-weight: bold; text-decoration: underline;">Độc lập - Tự do - Hạnh phúc</div>
+                  <div style="font-style: italic; margin-top: 4px;">
+                    Cần Thơ, ngày ${escapeHtml(m.day || "...")} tháng ${escapeHtml(m.monthSign || "...")} năm ${escapeHtml(m.yearSign || "2026")}
+                  </div>
+                </td>
+              </tr>
+            </table>
+
+            <div style="text-align: center; margin: 10px 0;">
+              <div style="font-size: 14pt; font-weight: bold;">
+                BẢNG TỰ CHẤM ĐIỂM KPI THÁNG ${escapeHtml(m.evalMonth || "...")} NĂM ${escapeHtml(m.evalYear || "2026")}
+              </div>
+              <div style="font-size: 12pt; font-style: italic;">
+                (Kỳ đánh giá: Từ ngày ${escapeHtml(m.periodFrom || "15/.../2026")} đến ngày ${escapeHtml(m.periodTo || "14/.../2026")})
+              </div>
+            </div>
+
+            <div style="font-size: 12.5pt; margin-bottom: 8px;">
+              <strong>Họ và tên:</strong> ${escapeHtml(m.fullname || "............................................")} &nbsp;&nbsp;&nbsp;&nbsp;
+              <strong>Cấp bậc:</strong> ${escapeHtml(m.rank || "........................")} &nbsp;&nbsp;&nbsp;&nbsp;
+              <strong>Chức vụ:</strong> ${escapeHtml(m.position || "....................................")}
+            </div>
+
+            <table class="main">
+              <thead>
+                <tr>
+                  <th rowspan="2" style="width: 36px;">TT</th>
+                  <th rowspan="2">Nội dung nhiệm vụ</th>
+                  <th rowspan="2" style="width: 82px;">Ngày giao /<br/>Hạn hoàn thành</th>
+                  <th rowspan="2" style="width: 82px;">Ngày hoàn thành<br/>thực tế</th>
+                  <th rowspan="2" style="width: 58px;">Điểm chuẩn</th>
+                  <th colspan="2">Tiến độ thực hiện</th>
+                  <th colspan="2">Chất lượng thực hiện</th>
+                  <th rowspan="2" style="width: 90px;">Ghi chú</th>
+                </tr>
+                <tr>
+                  <th style="width: 62px;">Tự chấm (%)</th>
+                  <th style="width: 66px;">Điểm Tiến độ</th>
+                  <th style="width: 62px;">Tự chấm (%)</th>
+                  <th style="width: 66px;">Điểm Chất lượng</th>
+                </tr>
+                <tr style="font-style: italic; font-size: 10.5pt;">
+                  <th>(1)</th>
+                  <th>(2)</th>
+                  <th>(3)</th>
+                  <th>(4)</th>
+                  <th>(5)</th>
+                  <th>(6)</th>
+                  <th>(7)=(5)×(6)</th>
+                  <th>(8)</th>
+                  <th>(9)=(5)×(8)</th>
+                  <th>(10)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="text-align: center; font-weight: bold;">I</td>
+                  <td colspan="9" style="font-weight: bold;">NHIỆM VỤ CHÍNH TRỊ (Tối đa 70 điểm KPI)</td>
+                </tr>
+                ${renderGroupRowsForWord(group1Tasks)}
+                <tr>
+                  <td style="text-align: center; font-weight: bold;">II</td>
+                  <td colspan="9" style="font-weight: bold;">XÂY DỰNG ĐẢNG, XÂY DỰNG LỰC LƯỢNG (Tối đa 30 điểm KPI)</td>
+                </tr>
+                ${renderGroupRowsForWord(group2Tasks)}
+              </tbody>
+              <tfoot>
+                <tr style="font-weight: bold;">
+                  <td colspan="4" style="text-align: right;">Tổng điểm tự chấm Nhóm 1 (Nhiệm vụ chính trị):</td>
+                  <td style="text-align: center;">${formatNumberVN(totals.n1BaseTotal, 1)}</td>
+                  <td style="text-align: center;">—</td>
+                  <td style="text-align: right;">${formatNumberVN(totals.n1ProgressTotal, 2)}</td>
+                  <td style="text-align: center;">—</td>
+                  <td style="text-align: right;">${formatNumberVN(totals.n1QualityTotal, 2)}</td>
+                  <td></td>
+                </tr>
+                <tr style="font-weight: bold;">
+                  <td colspan="4" style="text-align: right;">Điểm KPI quy đổi Nhóm 1 (Tối đa 70 điểm):</td>
+                  <td style="text-align: center;">70,00</td>
+                  <td style="text-align: center;">—</td>
+                  <td style="text-align: right;">${formatNumberVN(totals.kpiN1Progress, 2)}</td>
+                  <td style="text-align: center;">—</td>
+                  <td style="text-align: right;">${formatNumberVN(totals.kpiN1Quality, 2)}</td>
+                  <td></td>
+                </tr>
+                <tr style="font-weight: bold;">
+                  <td colspan="4" style="text-align: right;">Tổng điểm tự chấm Nhóm 2 (Xây dựng Đảng, lực lượng):</td>
+                  <td style="text-align: center;">${formatNumberVN(totals.n2BaseTotal, 1)}</td>
+                  <td style="text-align: center;">—</td>
+                  <td style="text-align: right;">${formatNumberVN(totals.n2ProgressTotal, 2)}</td>
+                  <td style="text-align: center;">—</td>
+                  <td style="text-align: right;">${formatNumberVN(totals.n2QualityTotal, 2)}</td>
+                  <td></td>
+                </tr>
+                <tr style="font-weight: bold;">
+                  <td colspan="4" style="text-align: right;">Điểm KPI quy đổi Nhóm 2 (Tối đa 30 điểm):</td>
+                  <td style="text-align: center;">30,00</td>
+                  <td style="text-align: center;">—</td>
+                  <td style="text-align: right;">${formatNumberVN(totals.kpiN2Progress, 2)}</td>
+                  <td style="text-align: center;">—</td>
+                  <td style="text-align: right;">${formatNumberVN(totals.kpiN2Quality, 2)}</td>
+                  <td></td>
+                </tr>
+                <tr style="font-weight: bold;">
+                  <td colspan="4" style="text-align: right;">TỔNG CỘNG ĐIỂM KPI (NHÓM 1 + NHÓM 2):</td>
+                  <td style="text-align: center;">100,00</td>
+                  <td style="text-align: center;">—</td>
+                  <td style="text-align: right;">${formatNumberVN(totals.totalKpiProgress, 2)}</td>
+                  <td style="text-align: center;">—</td>
+                  <td style="text-align: right;">${formatNumberVN(totals.totalKpiQuality, 2)}</td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+
+            <div style="margin-top: 8px; border: 1px solid #000000; padding: 6px 10px; font-size: 12pt; line-height: 1.45;">
+              <div><strong>1. Điểm KPI trung bình cộng (Tiến độ &amp; Chất lượng):</strong> ${formatNumberVN(totals.baseKpiAverage, 2)} điểm</div>
+              <div><strong>2. Điểm cộng thưởng / Điểm trừ kỷ luật:</strong> ${bonusText}</div>
+              <div><strong>3. TỔNG ĐIỂM KPI THÁNG:</strong> <strong>${formatNumberVN(totals.finalKpi, 2)} / 100 điểm</strong> &nbsp;—&nbsp; <strong>MỨC XẾP LOẠI:</strong> <strong>${totals.classification.toUpperCase()}</strong></div>
+            </div>
+
+            <table style="width: 100%; border-collapse: collapse; margin-top: 14px; text-align: center; font-size: 12pt;">
+              <tr>
+                <td style="width: 33.3%; vertical-align: top;">
+                  <div style="font-weight: bold;">LÃNH ĐẠO PHÒNG PHÊ DUYỆT</div>
+                  <div style="font-style: italic; font-size: 11pt;">(Ký, ghi rõ họ tên)</div>
+                  <div style="height: 55px;"></div>
+                </td>
+                <td style="width: 33.3%; vertical-align: top;">
+                  <div style="font-weight: bold;">CHỈ HUY ĐỘI NHẬN XÉT, ĐỀ XUẤT</div>
+                  <div style="font-style: italic; font-size: 11pt;">(Ký, ghi rõ họ tên)</div>
+                  <div style="height: 55px;"></div>
+                </td>
+                <td style="width: 33.3%; vertical-align: top;">
+                  <div style="font-weight: bold;">NGƯỜI TỰ CHẤM ĐIỂM</div>
+                  <div style="font-style: italic; font-size: 11pt;">(Ký, ghi rõ họ tên)</div>
+                  <div style="height: 55px;"></div>
+                  <div style="font-weight: bold;">${escapeHtml(m.fullname)}</div>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </body>
+        </html>
+      `;
+    }
+
+    async function exportToWord() {
+      try {
+        const htmlContent = "\ufeff" + buildCleanWordHtml();
+        const blob = new Blob([htmlContent], { type: "application/msword;charset=utf-8" });
+        const safeName = (appState.meta.fullname || "Can_bo_KtPCTP")
+          .trim()
+          .replace(/\s+/g, "_")
+          .replace(/[^a-zA-Z0-9_\u00C0-\u1EF9]/g, "");
+        const monthPart = appState.meta.evalMonth ? `_T${appState.meta.evalMonth}` : "";
+        const fileName = `Bang_cham_KPI_Mau_A${monthPart}_${safeName}.doc`;
+
+        // Hỗ trợ mở bảng Share trên iPhone / iPad để gửi thẳng qua Zalo, AirDrop hoặc Lưu vào Tệp
+        const file = new File([blob], fileName, { type: "application/msword" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: "Bảng tự chấm điểm KPI (Mẫu A)"
+          });
+          return;
+        }
+
+        // Tải xuống trực tiếp trên trình duyệt máy tính
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+        showCustomDialog(
+          "Thông báo xuất Word",
+          "Không thể mở bảng chia sẻ tự động trên trình duyệt này. Bạn có thể bấm nút 'In / PDF' để lưu thành tệp PDF mang đi in trực tiếp.",
+          false
+        );
+      }
+    }
+
+    // =========================================================================
+    // ĐIỀU KHIỂN MODAL & HỘP THOẠI TÙY CHỈNH
+    // =========================================================================
+    function openModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) modal.classList.remove("hidden");
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) modal.classList.add("hidden");
+    }
+
+    function checkAndReloadLatest() {
+      persistState();
+      const baseUrl = window.location.href.split("?")[0];
+      window.location.href = `${baseUrl}?v=${Date.now()}`;
+    }
+
+    function showCustomDialog(title, message, hasCancel, onConfirm) {
+      document.getElementById("dialog-title").textContent = title;
+      document.getElementById("dialog-message").textContent = message;
+      const cancelBtn = document.getElementById("dialog-cancel-btn");
+      const confirmBtn = document.getElementById("dialog-confirm-btn");
+
+      if (hasCancel) {
+        cancelBtn.classList.remove("hidden");
+      } else {
+        cancelBtn.classList.add("hidden");
+      }
+
+      confirmBtn.onclick = () => {
+        closeCustomDialog();
+        if (typeof onConfirm === "function") onConfirm();
+      };
+
+      document.getElementById("custom-dialog").classList.remove("hidden");
+    }
+
+    function closeCustomDialog() {
+      document.getElementById("custom-dialog").classList.add("hidden");
+    }
+
+    // =========================================================================
+    // KHỞI TẠO ỨNG DỤNG KHI TẢI TRANG
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      loadSavedState();
+      syncMetaInputsFromState();
+      renderTable();
+    });
+  </script>
+</body>
+</html>
